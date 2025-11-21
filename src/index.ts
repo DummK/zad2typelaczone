@@ -51,7 +51,23 @@ function walidacja(element: string | number, operacja: string):boolean {
             return false;
         }
     }
+    else if(operacja === 'url') {
+        if(typeof element === 'string') {
+            if(element.includes('https://')) {
+                return true;
+            }
+            else {
+                console.log(`[${element}]${operacja} url nie jest prawidlowy`);
+                return false;
+            }
+        }
+        else {
+            console.log("Błędny typ")
+            return false;
+        }
+    }
     else {
+        console.log("bład")
         return false;
     }
 }
@@ -78,8 +94,18 @@ function wyslij(powiadomienie: Powiadomienie):void {
             throw Error;
         }
     }
-    else if(powiadomienie.tresc == 'push') {
-
+    else if(powiadomienie.typ == 'push') {
+        if(walidacja(powiadomienie.url, 'url')) {
+            console.log(`************${powiadomienie.url}************`)
+            console.log(powiadomienie.tresc)
+            console.log(`********************************`)
+        }
+        else {
+            throw Error;
+        }
+    }
+    else {
+        throw Error;
     }
 }
 
@@ -93,4 +119,10 @@ wyslij({
     typ: "sms",
     tresc: "jksdhdfjklhsjkfhjkshfjkhsfj",
     numerTelefonu: 123456789,
+})
+wyslij({
+    typ:'push',
+    tytul:"bomba",
+    tresc: "sdflajkhgskjahgjklsafgjsfhajkl;ghsjkl;hgjklsafhgjl",
+    url: "https://op.gg"
 })
